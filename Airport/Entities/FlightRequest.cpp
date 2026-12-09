@@ -45,8 +45,6 @@ FlightRequest::FlightRequest(string flightNum, FlightOperation op, int scheduled
     }
 }
 
-// остальной код без изменений...
-
 // сеттеры
 void FlightRequest::setDelay(int minutes, const string& reason) {
     if (minutes < 0) {
