@@ -1,14 +1,10 @@
-#ifndef REQUEST_H
-#define REQUEST_H
+#pragma once
 #include <iostream>
 #include <string>
 #include "Errors.h"
 
 using namespace std;
 
-// ==========================================================
-// 3. ЗАЯВКА (Request)
-// ==========================================================
 class Request {
 protected:
     string id;
@@ -46,4 +42,3 @@ public:
         return os;
     }
 };
-#endif

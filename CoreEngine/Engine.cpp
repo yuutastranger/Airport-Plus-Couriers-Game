@@ -26,7 +26,7 @@ Engine::~Engine() {
     for (auto* c : completed) delete c;
 }
 
-// === Добавление объектов ===
+// Добавление объектов 
 
 void Engine::addAgent(Agent* a) {
     if (a != nullptr) {
@@ -46,7 +46,7 @@ void Engine::addRequest(Request* req) {
     }
 }
 
-// === Главный шаг симуляции ===
+// Главный шаг симуляции
 
 void Engine::step() {
     if (isPaused) return;
@@ -61,12 +61,6 @@ void Engine::step() {
         }
     }
 
-    // 2. Обновляем все ресурсы (освобождаем занятые, если таймер истёк)
-    for (Resource* res : resources) {
-        if (res != nullptr) {
-            res->update(clock.getStep());
-        }
-    }
 
     // 3. Вызываем общую логику обновления (переопределяется в наследниках)
     update();
@@ -75,7 +69,7 @@ void Engine::step() {
     clock.tick();
 }
 
-// === Базовая логика обновления (пустая, переопределяется в наследниках) ===
+// Базовая логика обновления (пустая, переопределяется в наследниках)
 
 void Engine::update() {
     // Здесь потом будет логика диспетчера:
@@ -85,7 +79,7 @@ void Engine::update() {
     // Пока просто заглушка
 }
 
-// === Прогон симуляции до конца ===
+// Прогон симуляции до конца
 
 void Engine::run() {
     cout << "=== Simulation started ===" << endl;
@@ -105,12 +99,12 @@ void Engine::run() {
         }
     }
 
-    cout << "\n=== Simulation finished ===" << endl;
+    cout << "\n Simulation finished " << endl;
     cout << "Total steps: " << currentStep << endl;
     cout << "Completed requests: " << completed.size() << endl;
 }
 
-// === Управление состоянием ===
+// Управление состоянием 
 
 void Engine::pause() {
     isPaused = true;
@@ -130,7 +124,6 @@ void Engine::setSpeed(double speed) {
 }
 
 void Engine::reset() {
-    clock.reset();
     currentStep = 0;
     isPaused = false;
     simulationSpeed = 1.0;
@@ -144,7 +137,7 @@ void Engine::reset() {
     cout << "[Engine] Reset to " << clock.formatTime() << endl;
 }
 
-// === Вывод состояния ===
+//  Вывод состояния 
 
 void Engine::printState() const {
     cout << "Time: " << clock.formatTime() << endl;

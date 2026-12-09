@@ -1,5 +1,4 @@
-#ifndef RESOURCE_H
-#define RESOURCE_H
+#pragma once
 #include <iostream>
 #include <string>
 #include "Errors.h"
@@ -7,10 +6,6 @@
 using namespace std;
 
 
-
-// ==========================================================
-// 2. БАЗОВЫЙ РЕСУРС 
-// ==========================================================
 class Resource {
 protected:
     string name;
@@ -45,5 +40,3 @@ public:
         return os;
     }
 };
-
-#endif
