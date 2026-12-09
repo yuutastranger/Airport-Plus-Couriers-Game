@@ -22,7 +22,7 @@ public:
     int getDayNumber(); // и тп
     int getStep();     
     int getAbsoluteMinute();            
-    string formatTime(); // "Day 1 09:30"
+    string formatTime() const; // "Day 1 09:30"
     bool isWorkingHours();  // в рабочее ли мы время
     bool isFinished();  // закончилось ли моделирование
     void reset(int startH, int endH, int days); // сбросить часы 
