@@ -38,7 +38,7 @@ int SimClock::getAbsoluteMinute() {
     return absoluteMinute;
 }
 
-string SimClock::formatTime() {
+string SimClock::formatTime() const{
     int h = currentMinute / 60;
     int m = currentMinute % 60;
     string hourStr = (h < 10) ? "0" + to_string(h) : to_string(h);

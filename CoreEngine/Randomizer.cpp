@@ -39,9 +39,3 @@ bool Randomizer::checkChance(double probability) {
     return dist(gen) < probability;
 }
 
-int Randomizer::getSeed() const {
-    // Примечание: mt19937 не имеет прямого метода get_seed(), 
-    // но мы можем сохранить его в поле класса при создании, если нужно.
-    // Для простоты здесь можно вернуть заглушку или добавить поле `current_seed` в класс.
-    return 0; // Доработаем, если критично выводить seed в лог
-}
