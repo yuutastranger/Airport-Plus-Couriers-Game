@@ -1,15 +1,10 @@
-#ifndef AGENT_H
-#define AGENT_H
+#pragma once
 #include <iostream>
 #include <string>
 #include "Errors.h"
 
 using namespace std;
 
-
-// ==========================================================
-// 1. БАЗОВЫЙ АГЕНТ 
-// ==========================================================
 class Agent {
 protected:
     string name;
@@ -43,4 +38,3 @@ public:
         return os;
     }
 };
-#endif

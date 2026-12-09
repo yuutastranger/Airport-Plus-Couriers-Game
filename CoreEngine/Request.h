@@ -1,5 +1,4 @@
-#ifndef REQUEST_H
-#define REQUEST_H
+#pragma once
 #include <iostream>
 #include <string>
 #include "Errors.h"
@@ -43,4 +42,3 @@ public:
         return os;
     }
 };
-#endif

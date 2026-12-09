@@ -1,5 +1,4 @@
-#ifndef RESOURCE_H
-#define RESOURCE_H
+#pragma once
 #include <iostream>
 #include <string>
 #include "Errors.h"
@@ -41,5 +40,3 @@ public:
         return os;
     }
 };
-
-#endif
