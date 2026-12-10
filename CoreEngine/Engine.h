@@ -16,7 +16,7 @@ protected:
 
     vector<Agent*> agents;        // все агенты (курьеры / самолёты)
     vector<Resource*> resources;  // все ресурсы (филиалы / ВПП)
-    vector<Request*> requests;    // все активные заявки
+    vector<Request*> requests;    // все активные заявки (заказы)
     vector<Request*> completed;   // выполненные заявки (для статистики)
 
     // Настройки симуляции
