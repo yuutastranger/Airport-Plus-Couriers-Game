@@ -34,6 +34,8 @@ public:
 
     void enqueue(FlightRequest* f);
     void update(int currentMinute, int stepMinutes);
+    bool interruptOperation(const string& flightId, int currentMinute,
+                            int closureMinutes, const string& reason);
 
     const vector<Runway*>& getRunways() const { return runways; }
     int getTakeoffQueueSize() const { return (int)takeoffQueue.size(); }

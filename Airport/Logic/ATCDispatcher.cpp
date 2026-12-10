@@ -77,6 +77,20 @@ void ATCDispatcher::completeFlight(const string& flightId, int currentMinute, bo
     }
 }
 
+bool ATCDispatcher::interruptOperation(const string& flightId, int currentMinute,
+                                       int closureMinutes, const string& reason) {
+    for (Runway* runway : runways) {
+        if (runway -> isRunwayOccupied() && runway -> getCurrentFlightId() == flightId) {
+            // close очищает номер рейса на полосе, поэтому используем переданный flightId.
+            runway -> close(closureMinutes, reason);
+            completeFlight(flightId, currentMinute, true);
+            return true;
+        }
+    }
+
+    return false;
+}
+
 void ATCDispatcher::update(int currentMinute, int stepMinutes) {
     // сначала освобождаем полосы и закрываем рейсы
     for (Runway* r : runways) {
